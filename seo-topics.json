@@ -50,6 +50,8 @@
     { "slug": "little-italy-today", "title": "What's Left of Little Italy", "angle": "Three blocks of history and the Chinatown expansion that consumed it", "status": "published", "published_date": "2026-10-26" },
     { "slug": "central-park-at-night", "title": "Central Park After Dark", "angle": "Night walks, owl watching, and the park's nocturnal secrets", "status": "published", "published_date": "2026-10-26" },
     { "slug": "hidden-waterfalls-nyc", "title": "Hidden Waterfalls in NYC", "angle": "Natural and man-made falls you didn't know existed in the city", "status": "published", "published_date": "2026-10-27" },
-    { "slug": "nyc-clock-towers", "title": "NYC's Clock Towers and Their Secrets", "angle": "The faces of time across Manhattan and what's behind them", "status": "published", "published_date": "2026-10-27" }
+    { "slug": "nyc-clock-towers", "title": "NYC's Clock Towers and Their Secrets", "angle": "The faces of time across Manhattan and what's behind them", "status": "published", "published_date": "2026-10-27" },
+    { "slug": "prospect-park-secrets", "title": "Prospect Park's Hidden Secrets", "angle": "Underground streams, Civil War monuments, and what Olmsted buried in Brooklyn", "status": "published", "published_date": "2026-11-04" },
+    { "slug": "revolutionary-war-nyc", "title": "Revolutionary War NYC: Hidden Battle Sites", "angle": "Battle sites, spy networks, and the British occupation nobody talks about", "status": "published", "published_date": "2026-11-04" }
   ]
 }
