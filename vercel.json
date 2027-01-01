@@ -2,15 +2,84 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://storyhunt-app.vercel.app/api/:path*" },
-    { "source": "/play/:path*", "destination": "https://storyhunt-app.vercel.app/play/:path*" },
-    { "source": "/secrets", "destination": "https://storyhunt-app.vercel.app/secrets" },
-    { "source": "/intercepted", "destination": "https://storyhunt-app.vercel.app/intercepted" },
-    { "source": "/voicemail", "destination": "https://storyhunt-app.vercel.app/voicemail" },
-    { "source": "/start", "destination": "https://storyhunt-app.vercel.app/start" },
-    { "source": "/founders", "destination": "https://storyhunt-app.vercel.app/founders" },
-    { "source": "/scan", "destination": "https://storyhunt-app.vercel.app/scan" },
-    { "source": "/voicemail.mp3", "destination": "https://storyhunt-app.vercel.app/voicemail.mp3" },
-    { "source": "/_next/:path*", "destination": "https://storyhunt-app.vercel.app/_next/:path*" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://storyhunt-app.vercel.app/api/:path*"
+    },
+    {
+      "source": "/play/:path*",
+      "destination": "https://storyhunt-app.vercel.app/play/:path*"
+    },
+    {
+      "source": "/secrets",
+      "destination": "https://storyhunt-app.vercel.app/secrets"
+    },
+    {
+      "source": "/intercepted",
+      "destination": "https://storyhunt-app.vercel.app/intercepted"
+    },
+    {
+      "source": "/voicemail",
+      "destination": "https://storyhunt-app.vercel.app/voicemail"
+    },
+    {
+      "source": "/start",
+      "destination": "https://storyhunt-app.vercel.app/start"
+    },
+    {
+      "source": "/founders",
+      "destination": "https://storyhunt-app.vercel.app/founders"
+    },
+    {
+      "source": "/scan",
+      "destination": "https://storyhunt-app.vercel.app/scan"
+    },
+    {
+      "source": "/voicemail.mp3",
+      "destination": "https://storyhunt-app.vercel.app/voicemail.mp3"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://storyhunt-app.vercel.app/_next/:path*"
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "https://storyhunt-app.vercel.app/unsubscribe"
+    },
+    {
+      "source": "/icon.svg",
+      "destination": "https://storyhunt-app.vercel.app/icon.svg"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "https://storyhunt-app.vercel.app/favicon.ico"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/((?!api/|play/|_next/|(?:secrets|intercepted|voicemail|voicemail\\.mp3|start|founders|scan|unsubscribe|icon\\.svg|favicon\\.ico)$).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://storyhunt-app.vercel.app https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net https://*.posthog.com; worker-src 'self' blob:; frame-src https://www.facebook.com https://www.googletagmanager.com; form-action 'self' https://storyhunt-app.vercel.app https://www.facebook.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(self)"
+        }
+      ]
+    }
   ]
 }

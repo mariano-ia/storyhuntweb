@@ -185,6 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ─── Load Experiences from API ────────────────────────────────────────────
     const API_BASE = '';
+    // Everything below is inserted as HTML, so catalog text is escaped first.
+    const escapeHtml = (text) => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const safeExperience = (exp) => ({
+        ...Object.fromEntries(Object.entries(exp).map(([key, value]) => [key, typeof value === 'string' ? escapeHtml(value) : value])),
+        price: Number(exp.price) || 0,
+    });
     const grid = document.getElementById('experience-grid');
     const subtitle = document.getElementById('missions-subtitle');
 
@@ -194,8 +200,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (grid) {
         fetch(`${API_BASE}/api/public/experiences`)
             .then(res => res.json())
-            .then(experiences => {
-                if (!Array.isArray(experiences) || experiences.length === 0) {
+            .then(data => {
+                const experiences = (Array.isArray(data) ? data : []).filter(e => /^[\w-]+$/.test(e.id)).map(safeExperience);
+                if (experiences.length === 0) {
                     subtitle.textContent = 'NO_ACTIVE_MISSIONS';
                     grid.innerHTML = '<p class="mono" style="text-align:center;color:var(--text-muted);grid-column:1/-1;">STANDBY_MODE // NO_MISSIONS_AVAILABLE</p>';
                     return;
@@ -319,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function detectPromoFromUrl() {
         const params = new URLSearchParams(window.location.search);
-        return (params.get('promo') || '').trim().toUpperCase();
+        return (params.get('promo') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 64);
     }
 
     // ─── Campaign attribution (newsletter / UTM) ───────────────────────────

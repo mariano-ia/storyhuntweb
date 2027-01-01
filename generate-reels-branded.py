@@ -8,7 +8,7 @@ Generate 20 branded StoryHunt Reels:
 
 import json, os, time, subprocess, urllib.request, ssl, certifi, tempfile
 
-FAL_KEY = "0f8a2107-d148-4f16-9938-cadfacf358f0:85f965ad853c569cf33eb934ee283f9b"
+FAL_KEY = os.environ["FAL_KEY"]  # export FAL_KEY=… before running. Never write it here: this repo is public.
 FFMPEG = "/tmp/ffmpeg-bin/ffmpeg"
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "logo_story_hunt.png")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
